@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+#static routing
+#      routes:
+#        - id: user
+#          uri: lb://user
+#          predicates:
+#            - Path=/users/**
+#        - id: order
+#          uri: lb://order
+#          predicates:
+#            - Path=/orders/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+
+#Recommendations:
+#
+#If you want a servlet-based API Gateway (using spring-cloud-starter-gateway-server-webmvc), then:
+
+#  Your current dependencies are mostly correct.
+#
+#  Remove any spring.main.web-application-type=reactive config from application.yml.
+#
+#  Keep using spring-boot-starter-web.
+#
+#  Gateway will run on Tomcat (or your chosen servlet container).
+#
+#If you want a reactive API Gateway (recommended traditionally), then:
+#
+#  Replace spring-boot-starter-web with spring-boot-starter-webflux.
+#
+#  Replace spring-cloud-starter-gateway-server-webmvc with spring-cloud-starter-gateway.
+#
+#  Use spring.main.web-application-type=reactive.
